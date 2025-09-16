@@ -69,8 +69,6 @@ La app usa la API pública; no necesitas .env.
 Ejecutar en desarrollo
 
 npm run dev
-
-
 Visita: http://localhost:3000
 
 Build de producción
