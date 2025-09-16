@@ -1,0 +1,183 @@
+.detailPanel {
+  flex: 1.2;
+  min-width: 350px;
+  padding-right: 20px;
+  position: relative;
+}
+
+.listPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 12px;
+  background-color: transparent;
+  position: relative;
+}
+
+.characterGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;                 
+  overflow-y: auto;
+  padding: 8px;
+  padding-right: 56px;       
+  flex-grow: 1;
+  min-height: 0;
+  scrollbar-width: none;
+}
+.characterGrid::-webkit-scrollbar { display: none; }
+
+.scrollArrow {
+  position: absolute;
+  right: 12px;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: #7a7d80;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter: blur(2px);
+  transition: background-color .18s ease, color .18s ease, transform .08s ease, box-shadow .18s ease, opacity .18s ease;
+}
+.scrollArrow svg { width: 20px; height: 20px; }
+.scrollArrow:hover { background:#9aa0a6; color:#76DD00; }
+.scrollArrow:active { background:#4a4d51; color:#76DD00; transform: translateY(1px) scale(0.98); }
+.scrollArrow:focus-visible { outline:2px solid rgba(118,221,0,.65); outline-offset:2px; }
+.scrollArrow:disabled { opacity:.45; cursor:not-allowed; }
+.arrowUp { top: 88px; }
+.arrowDown { bottom: 72px; }
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0;
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  z-index: 12;
+}
+
+.favsButton {
+  background: #3c3e44;
+  color: #9e9e9e;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 11;
+}
+.favsButton:hover { color: #76DD00; }
+
+.favoritesPanel {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  max-height: 280px;
+  background-color: #3c3e44;
+  border-radius: 8px;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  overflow: hidden;
+  padding: 0;
+}
+.favoritesPanel.open { opacity: 1; visibility: visible; }
+
+.favsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  max-height: 280px;
+}
+.favsList li {
+  background-color: #6c757d;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  border-bottom: 2px solid #3c3e44;
+}
+.favsList li:last-child { border-bottom: none; }
+
+@media (max-width: 768px) {
+  .listPanel {
+    order: 1;
+    flex: none;
+    padding: 12px;
+    background-color: transparent;
+  }
+  .favsButton {
+    border-radius: 8px 8px 0px 0px;
+    width: 100%;
+  }
+  .detailPanel {
+    order: 2;
+    flex: none;
+    min-width: 0;
+    padding-right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 12px;
+    position: relative;
+  }
+
+  .characterGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 6px 0;
+    padding-right: 0;
+    overflow: visible;
+  }
+
+  .scrollArrow { display: none; }
+
+  .navigation {
+    position: fixed;                  
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(var(--ground-h) / 2 - 22px);
+    margin-top: 0;
+    z-index: 3;
+    bottom:8%;        
+  }
+
+  .mobileArrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #7a7d80;
+    color: #ffffff;
+    box-shadow: 0 10px 24px -10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
+    transition: background-color .18s ease, color .18s ease, transform .08s ease;
+    z-index: 30;
+  }
+  .mobileArrowLeft { left: 12px; }
+  .mobileArrowRight { right: 12px; }
+  .mobileArrow:hover { background:#9aa0a6; color:#76DD00; }
+  .mobileArrow:active { background:#4a4d51; color:#76DD00; transform: translateY(-50%) scale(0.98); }
+  .mobileArrow:disabled { opacity:.45; }
+}
