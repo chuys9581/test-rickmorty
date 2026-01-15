@@ -1,8 +1,11 @@
 .detailPanel {
   flex: 1.2;
   min-width: 350px;
-  padding-right: 20px;
+  padding-right: 0;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .listPanel {
@@ -11,48 +14,58 @@
   flex-direction: column;
   gap: 10px;
   padding: 15px;
-  border-radius: 12px;
-  background-color: transparent;
+  padding-bottom: 15px;
+  background-color: #1C1C1C;
+  border-radius: 0 20px 20px 0;
   position: relative;
+  justify-content: flex-start;
 }
 
 .characterGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;                 
-  overflow-y: auto;
+  overflow-y: scroll;
   padding: 8px;
-  padding-right: 56px;       
+  padding-right: 48px;       
   flex-grow: 1;
   min-height: 0;
   scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-.characterGrid::-webkit-scrollbar { display: none; }
+.characterGrid::-webkit-scrollbar { 
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
 
 .scrollArrow {
   position: absolute;
-  right: 12px;
+  right: 8px;
   z-index: 20;
-  width: 44px;
-  height: 44px;
+  width: 24px;
+  height: 24px;
   border: none;
-  border-radius: 10px;
+  border-radius: 6px;
   display: grid;
   place-items: center;
   cursor: pointer;
-  background: #7a7d80;
+  background: rgba(123, 123, 123, 0.7);
   color: #ffffff;
-  box-shadow: 0 10px 24px -10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
-  backdrop-filter: blur(2px);
-  transition: background-color .18s ease, color .18s ease, transform .08s ease, box-shadow .18s ease, opacity .18s ease;
+  box-shadow: none;
+  transition: background-color .18s ease, color .18s ease;
 }
-.scrollArrow svg { width: 20px; height: 20px; }
-.scrollArrow:hover { background:#9aa0a6; color:#76DD00; }
-.scrollArrow:active { background:#4a4d51; color:#76DD00; transform: translateY(1px) scale(0.98); }
+.scrollArrow svg { width: 14px; height: 14px; }
+.scrollArrow:hover {
+  color: #76DD00;
+  background: rgba(123, 123, 123, 0.7);
+}
+.scrollArrow:active { background: rgba(91, 84, 84, 0.7); transform: scale(0.95); }
 .scrollArrow:focus-visible { outline:2px solid rgba(118,221,0,.65); outline-offset:2px; }
-.scrollArrow:disabled { opacity:.45; cursor:not-allowed; }
-.arrowUp { top: 88px; }
-.arrowDown { bottom: 72px; }
+.scrollArrow:disabled { opacity:.35; cursor:not-allowed; }
+.arrowUp { top: 52px; }
+.arrowDown { bottom: 56px; }
 
 .navigation {
   display: flex;
@@ -61,7 +74,7 @@
   margin-top: 0;
   position: absolute;
   left: 50%;
-  bottom: 8px;
+  bottom: 0;
   transform: translateX(-50%);
   z-index: 12;
 }
@@ -116,16 +129,26 @@
 }
 .favsList li:last-child { border-bottom: none; }
 
+/* Rick and Morty image - hidden by default (desktop) */
+.rickMortyMobile {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .listPanel {
     order: 1;
     flex: none;
     padding: 12px;
     background-color: transparent;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
   }
   .favsButton {
-    border-radius: 8px 8px 0px 0px;
-    width: 100%;
+    border-radius: 4px 4px 0px 0px;
   }
   .detailPanel {
     order: 2;
@@ -137,6 +160,19 @@
     align-items: center;
     padding: 0 12px;
     position: relative;
+    height: 360px;
+  }
+
+  .rickMortyMobile {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: -30px;
+    transform: none;
+    z-index: -1;
+    width: auto;
+    height: 380px;
+    pointer-events: none;
   }
 
   .characterGrid {
@@ -153,31 +189,34 @@
     position: fixed;                  
     left: 50%;
     transform: translateX(-50%);
-    bottom: calc(var(--ground-h) / 2 - 22px);
+    bottom: var(--ground-h);
     margin-top: 0;
     z-index: 3;
-    bottom:8%;        
   }
 
   .mobileArrow {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
+    top: 170px;
+    width: 32px;
+    height: 32px;
     border: none;
-    border-radius: 10px;
     display: grid;
     place-items: center;
     background: #7a7d80;
     color: #ffffff;
-    box-shadow: 0 10px 24px -10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
-    transition: background-color .18s ease, color .18s ease, transform .08s ease;
+    box-shadow: none;
+    transition: background-color .18s ease, color .18s ease;
     z-index: 30;
   }
-  .mobileArrowLeft { left: 12px; }
-  .mobileArrowRight { right: 12px; }
+  .mobileArrowLeft { 
+    left: -1.3%; 
+    border-radius: 8px 0 0 8px;
+  }
+  .mobileArrowRight { 
+    right: -1.3%; 
+    border-radius: 0 8px 8px 0;
+  }
   .mobileArrow:hover { background:#9aa0a6; color:#76DD00; }
-  .mobileArrow:active { background:#4a4d51; color:#76DD00; transform: translateY(-50%) scale(0.98); }
+  .mobileArrow:active { background: rgba(123, 123, 123, 0.7); }
   .mobileArrow:disabled { opacity:.45; }
 }

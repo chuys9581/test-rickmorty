@@ -1,13 +1,16 @@
 .card {
-  background-color: #272b33;
-  border-radius: 10px;
+  background-color: #212121;
+  border-radius: 30px;
   padding: 6px;               
   gap: 6px;        
   display: flex;
   flex-direction: column;
   cursor: pointer;
   border: 2px solid transparent;
-  width: 88%;
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  aspect-ratio: 160/180;
   box-shadow: 0 2px 4px rgba(0,0,0,.18);
   transition: transform .18s ease, box-shadow .25s ease;
   will-change: transform, box-shadow;
@@ -15,10 +18,7 @@
 
 .card:hover {
   transform: translateY(-4px) scale(1.02);
-  box-shadow:
-    0 10px 18px rgba(0,0,0,.22),
-    0 24px 36px rgba(0,0,0,.28),
-    0 48px 68px -12px rgba(0,0,0,.45);
+  box-shadow: 15px 15px 30px 0px #191919;
 }
 
 .selected {
@@ -38,9 +38,9 @@
 .characterImage {
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   border-radius: 6px;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .likeButton {
@@ -83,4 +83,10 @@
 .likeButton.liked .heartIcon {
   stroke: #e53535;   
   fill: none;       
+}
+
+@media (max-width: 768px) {
+  .likeButton {
+    font-size: 1em;
+  }
 }

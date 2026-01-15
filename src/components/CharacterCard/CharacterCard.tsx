@@ -1,62 +1,91 @@
-import React from 'react';
-import { Character } from 'rickmortyapi/dist/interfaces';
+/**
+ * CharacterCard Component
+ * Displays a character card with image, name, and like button
+ * 
+ * Dependency Inversion: Receives favorite state and toggle function as props
+ * Single Responsibility: Only handles card display and interactions
+ * Performance: Memoized to prevent unnecessary re-renders
+ */
+
+import React, { memo } from 'react';
+import Image from 'next/image';
+import { Character } from '@/types';
+import { HeartIcon } from '@/components/ui';
 import styles from './CharacterCard.module.css';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '@/store/store';
-import { addFavorite, removeFavorite } from '@/store/favoritesSlice';
 
 interface CharacterCardProps {
+  /** Character data to display */
   character: Character;
-  onSelect: (character: Character) => void;
+  /** Whether the card is selected */
   isSelected: boolean;
+  /** Whether the character is in favorites */
+  isFavorite: boolean;
+  /** Callback when card is clicked */
+  onSelect: (character: Character) => void;
+  /** Callback when favorite button is clicked */
+  onToggleFavorite: (character: Character) => void;
 }
 
-const CharacterCard: React.FC<CharacterCardProps> = ({ character, onSelect, isSelected }) => {
-  const dispatch = useDispatch();
-  
-  const isFavorite = useSelector((state: RootState) => 
-    state.favorites.items.some(fav => fav.id === character.id)
-  );
+/**
+ * Extracts the first name from a full character name
+ */
+const getFirstName = (name: string): string => {
+  return name.split(' ')[0].toUpperCase();
+};
 
+const CharacterCard: React.FC<CharacterCardProps> = ({
+  character,
+  isSelected,
+  isFavorite,
+  onSelect,
+  onToggleFavorite,
+}) => {
   const handleLikeClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (isFavorite) {
-      dispatch(removeFavorite({ id: character.id }));
-    } else {
-      dispatch(addFavorite(character));
-    }
+    onToggleFavorite(character);
+  };
+
+  const handleCardClick = () => {
+    onSelect(character);
   };
 
   return (
-    <div 
-      className={`${styles.card} ${isSelected ? styles.selected : ''}`} 
-      onClick={() => onSelect(character)}
+    <div
+      className={`${styles.card} ${isSelected ? styles.selected : ''}`}
+      onClick={handleCardClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleCardClick();
+        }
+      }}
+      aria-pressed={isSelected}
     >
       <span className={styles.characterName}>
-        {character.name.split(' ')[0].toUpperCase()}
+        {getFirstName(character.name)}
       </span>
 
-      <img src={character.image} alt={character.name} className={styles.characterImage} />
-      
-      <button 
-        className={`${styles.likeButton} ${isFavorite ? styles.liked : ''}`} 
+      <Image
+        src={character.image}
+        alt={character.name}
+        width={300}
+        height={300}
+        className={styles.characterImage}
+        loading="lazy"
+      />
+
+      <button
+        className={`${styles.likeButton} ${isFavorite ? styles.liked : ''}`}
         onClick={handleLikeClick}
+        aria-label={isFavorite ? `Remove ${character.name} from favorites` : `Add ${character.name} to favorites`}
       >
-        <svg
-          className={styles.heartIcon}
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-        </svg>
+        <HeartIcon size={14} className={styles.heartIcon} />
         Like
       </button>
     </div>
   );
 };
 
-export default CharacterCard;
+export default memo(CharacterCard);

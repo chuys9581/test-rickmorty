@@ -1,54 +1,66 @@
-import React from 'react';
-import { Character } from 'rickmortyapi/dist/interfaces';
+/**
+ * CharacterDetail Component
+ * Displays detailed information about a character
+ * 
+ * Single Responsibility: Only handles character detail display
+ * Uses UI components for atomic elements
+ * Performance: Memoized to prevent unnecessary re-renders
+ */
+
+import React, { memo } from 'react';
+import Image from 'next/image';
+import { Character } from '@/types';
+import { StatusBadge } from '@/components/ui';
 import styles from './CharacterDetail.module.css';
 
 interface CharacterDetailProps {
+  /** Character to display */
   character: Character;
 }
 
-const CharacterDetail: React.FC<CharacterDetailProps> = ({ character }) => {
-  const statusMap = {
-    Alive: { text: 'VIVO', cls: styles.statusAlive },
-    Dead: { text: 'MUERTO', cls: styles.statusDead },
-    unknown: { text: 'DESCONOCIDO', cls: styles.statusUnknown },
-  } as const;
+type CharacterStatus = 'Alive' | 'Dead' | 'unknown';
 
-  const statusKey = (character.status as keyof typeof statusMap) || 'unknown';
-  const { text, cls } = statusMap[statusKey] ?? statusMap.unknown;
+/**
+ * Safely maps API status to component status type
+ */
+const getStatusType = (status: string): CharacterStatus => {
+  if (status === 'Alive' || status === 'Dead') {
+    return status;
+  }
+  return 'unknown';
+};
+
+const CharacterDetail: React.FC<CharacterDetailProps> = ({ character }) => {
+  const statusType = getStatusType(character.status);
 
   return (
     <div className={styles.detailContainer}>
-      <img src={character.image} alt={character.name} className={styles.characterImage} />
-      
-      <div className={`${styles.liveBadge} ${cls}`} aria-live="polite">
-        <span className={styles.liveDot} aria-hidden="true"></span>
-        {text}
-      </div>
+      <Image
+        src={character.image}
+        alt={character.name}
+        width={300}
+        height={300}
+        className={styles.characterImage}
+        priority
+      />
+
+      <StatusBadge
+        status={statusType}
+        className={styles.liveBadge}
+      />
 
       <div className={styles.infoOverlay}>
         <div className={styles.infoBox}>
           <div className={styles.nameAndSpecies}>
-              <h2 className={styles.characterName}>{character.name}</h2>
-              <p className={styles.characterSpecies}>{character.species}</p>
+            <h2 className={styles.characterName}>{character.name}</h2>
+            <p className={styles.characterSpecies}>{character.species}</p>
           </div>
 
           <div className={styles.statsGrid}>
-            <div className={styles.infoItem}>
-              <span className={styles.label}>Origin</span>
-              <span className={styles.value}>{character.origin?.name || 'Unknown'}</span>
-            </div>
-            <div className={styles.infoItem}>
-              <span className={styles.label}>Location</span>
-              <span className={styles.value}>{character.location?.name || 'Unknown'}</span>
-            </div>
-            <div className={styles.infoItem}>
-              <span className={styles.label}>Gender</span>
-              <span className={styles.value}>{character.gender}</span>
-            </div>
-            <div className={styles.infoItem}>
-              <span className={styles.label}>Episodes</span>
-              <span className={styles.value}>{character.episode?.length || 0}</span>
-            </div>
+            <InfoItem label="Origin" value={character.origin?.name ?? 'Unknown'} />
+            <InfoItem label="Location" value={character.location?.name ?? 'Unknown'} />
+            <InfoItem label="Gender" value={character.gender} />
+            <InfoItem label="Episodes" value={String(character.episode?.length ?? 0)} />
           </div>
         </div>
       </div>
@@ -56,4 +68,20 @@ const CharacterDetail: React.FC<CharacterDetailProps> = ({ character }) => {
   );
 };
 
-export default CharacterDetail;
+/**
+ * InfoItem Component
+ * Displays a label-value pair in the stats grid
+ */
+interface InfoItemProps {
+  label: string;
+  value: string;
+}
+
+const InfoItem: React.FC<InfoItemProps> = ({ label, value }) => (
+  <div className={styles.infoItem}>
+    <span className={styles.label}>{label}</span>
+    <span className={styles.value}>{value}</span>
+  </div>
+);
+
+export default memo(CharacterDetail);

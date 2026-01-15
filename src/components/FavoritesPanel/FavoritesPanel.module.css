@@ -1,0 +1,117 @@
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.favsButton {
+  background: #5B5454;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px 10px 0 0;
+  width: 200px;
+  height: 30px;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 11;
+}
+
+.favsButton:hover {
+  color: #76DD00;
+}
+
+.favoritesPanel {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  max-height: 280px;
+  background-color: #5B5454;
+  border-radius: 8px;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  overflow: hidden;
+  padding: 8px 4px;
+}
+
+.favoritesPanel.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.favsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  max-height: 280px;
+}
+
+.favsList li {
+  background-color: #9C9C9C;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 14px;
+  border-bottom: none;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.favsList li:last-child {
+  border-bottom: none;
+}
+
+.deleteButton {
+  display: none;
+}
+
+.emptyMessage {
+  background-color: #5B5454;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .favsButton {
+    border-radius: 4px 4px 0px 0px;
+  }
+
+  .deleteButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: #ffffff;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+
+  .deleteButton:hover {
+    opacity: 1;
+  }
+
+  .deleteButton svg {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -1,289 +1,293 @@
-Rick & Morty — Technical Test
+# 🧪 Rick & Morty — Technical Test
 
-Aplicación Next.js (App Router) que consume la API pública de Rick & Morty y ofrece:
+![Next.js](https://img.shields.io/badge/Next.js-16.1.1-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19.2.3-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)
+![Tests](https://img.shields.io/badge/Tests-66%20passing-green?logo=jest)
+![Architecture](https://img.shields.io/badge/Architecture-MVVM-purple)
 
-Búsqueda con debounce.
+Aplicación Next.js (App Router) que consume la API pública de Rick & Morty. Implementa una arquitectura **MVVM** con principios **SOLID** y prácticas de **Clean Code**.
 
-Listado de personajes con tarjetas, “likes” (Redux).
-Panel de detalle con status dinámico (VIVO / MUERTO / DESCONOCIDO).
-UI responsiva con comportamientos diferenciados desktop vs mobile:
-Desktop: grilla scrollable (2 columnas) con flechas ↑ / ↓ pegadas a la derecha.
-Mobile: solo 2 cards visibles y navegación con flechas ← / → de 1 en 1; el detalle se fija a tamaño constante y el botón FAVS queda centrado sobre el gradiente inferior.
+---
 
-🚀 Requisitos
+## 📋 Tabla de Contenidos
 
-Node.js 18+ (recomendado 18 LTS o superior).
-npm (o pnpm / yarn, ajusta los comandos según tu gestor).
-Acceso a Internet (la app consume https://rickandmortyapi.com).
+- [Características](#-características)
+- [Requisitos](#-requisitos)
+- [Instalación y Ejecución](#-instalación-y-ejecución)
+- [Pruebas Unitarias](#-pruebas-unitarias)
+- [Arquitectura del Proyecto](#-arquitectura-del-proyecto)
+- [Lo que más me gustó del desarrollo](#-lo-que-más-me-gustó-del-desarrollo)
+- [Mejoras con más tiempo](#-si-tuviera-más-tiempo)
+- [Pain Points y Soluciones](#-pain-points-y-cómo-los-solucioné)
 
-Estructura (parcial)
-src/
-  app/
-    layout.tsx
-    page.tsx
-    globals.css
-  components/
-    CharacterDashboard/
-      CharacterDashboard.tsx
-      CharacterDashboard.module.css
-    CharacterDetail/
-      CharacterDetail.tsx
-      CharacterDetail.module.css
-    CharacterCard/
-      CharacterCard.tsx
-      CharacterCard.module.css
-    SearchBar/
-      SearchBar.tsx
-      SearchBar.module.css
-      test/
-        SearchBar.test.tsx
-  store/
-    StoreProvider.tsx
-    store.ts
-    favoritesSlice.ts
-public/
-  images/
-    logo.png
-    fondo1.jpg
-    fondo-mobil.jpg
-jest.config.js (o .mjs / .ts)
-jest.setup.ts
+---
 
+## ✨ Características
 
-Importante (assets): coloca en public/images/ al menos:
+- 🔍 **Búsqueda con debounce** - Filtrado en tiempo real
+- ❤️ **Sistema de favoritos** - Persistencia con Redux Toolkit
+- 📱 **Diseño responsivo** - Comportamientos diferenciados desktop/mobile
+- ⚡ **Optimizado para rendimiento** - next/image, next/dynamic, React.memo
+- 🎨 **UI moderna** - Roboto Condensed, gradientes, animaciones sutiles
+- ✅ **66 tests unitarios** - Cobertura en todas las capas
 
-logo.png
-fondo1.jpg (fondo desktop)
-fondo-mobil.jpg (fondo mobile)
+### Desktop
+- Grilla de cards en 2 columnas con scroll vertical interno
+- Flechas de navegación ↑ / ↓ para scroll suave
 
-🧭 Cómo levantar el proyecto
+### Mobile
+- 2 cards visibles con navegación ← / → de 1 en 1
+- Detalle de personaje con tamaño fijo
+- Panel de favoritos centrado sobre gradiente inferior
 
-Instalar dependencias
+---
 
+## 🚀 Requisitos
+
+| Requisito | Versión |
+|-----------|---------|
+| Node.js | 18+ (LTS recomendado) |
+| npm | 9+ |
+
+---
+
+## 💻 Instalación y Ejecución
+
+### 1. Clonar e instalar dependencias
+
+```bash
+git clone <repository-url>
+cd technicaltest
 npm install
+```
 
+### 2. Ejecutar en desarrollo
 
-Entorno (no se requieren variables)
-La app usa la API pública; no necesitas .env.
-
-Ejecutar en desarrollo
-
+```bash
 npm run dev
-Visita: http://localhost:3000
+```
 
-Build de producción
+Visita: **http://localhost:3000**
 
+### 3. Build de producción
+
+```bash
 npm run build
 npm start
+```
 
-✅ Pruebas unitarias (Jest + Testing Library)
-Instalación (dev)
-npm i -D jest @testing-library/react @testing-library/jest-dom \
-@testing-library/user-event jest-environment-jsdom identity-obj-proxy \
-@types/jest @types/testing-library__jest-dom
+---
 
-Configuración mínima
+## 🧪 Pruebas Unitarias
 
-jest.config.js (usa esta variante si tu lint prohíbe require, ver alternativas abajo):
+La aplicación incluye **66 tests unitarios** cubriendo todas las capas de la arquitectura.
 
-/* eslint-disable @typescript-eslint/no-require-imports */
-/* eslint-disable @typescript-eslint/no-var-requires */
-// jest.config.js
-const nextJest = require('next/jest');
-const createJestConfig = nextJest({ dir: './' });
+### Ejecutar todos los tests
 
-/** @type {import('jest').Config} */
-const customJestConfig = {
-  testEnvironment: 'jest-environment-jsdom',
-  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-
-  // Asegura que busque tests en src/
-  roots: ['<rootDir>/src'],
-  testMatch: [
-    '<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}',
-    '<rootDir>/src/**/*.(spec|test).{js,jsx,ts,tsx}',
-  ],
-
-  moduleNameMapper: {
-    '^@/(.*)$': '<rootDir>/$1',
-    '\\.(css|scss|sass|less)$': 'identity-obj-proxy',
-  },
-  testPathIgnorePatterns: ['/node_modules/', '<rootDir>/.next/'],
-};
-
-module.exports = createJestConfig(customJestConfig);
-
-
-jest.setup.ts
-
-import '@testing-library/jest-dom';
-
-
-Scripts en package.json
-
-{
-  "scripts": {
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
-  }
-}
-
-
-Tipos en los tests (opción directa por archivo):
-Pon en la primera línea de tus archivos de prueba:
-
-/// <reference types="jest" />
-
-
-Alternativas de config:
-
-ESM: usar jest.config.mjs con import nextJest from 'next/jest' y export default.
-
-TS: jest.config.ts con export default.
-
-Ejecutar pruebas
-
-Toda la suite
-
+```bash
 npm test
+```
 
+### Ejecutar tests en modo watch
 
-Modo watch
-
+```bash
 npm run test:watch
+```
+
+### Ejecutar tests con cobertura
+
+```bash
+npm test -- --coverage
+```
+
+### Resultado esperado
+
+```
+Test Suites: 9 passed, 9 total
+Tests:       66 passed, 66 total
+```
+
+### Cobertura de tests por capa
+
+| Capa | Archivo de Test |
+|------|-----------------|
+| **ViewModels** | `useCharacters.test.tsx`, `useFavorites.test.tsx`, `useDebounce.test.ts`, `useMobileNavigation.test.tsx` |
+| **Repository** | `character.repository.test.ts` |
+| **Service** | `character.service.test.ts` |
+| **Redux Store** | `favoritesSlice.test.ts` |
+| **Components** | `CharacterCard.test.tsx`, `SearchBar.test.tsx` |
+
+---
+
+## 🏗️ Arquitectura del Proyecto
+
+El proyecto sigue una arquitectura **MVVM (Model-View-ViewModel)** con clara separación de responsabilidades:
+
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── layout.tsx          # Layout principal con metadata SEO
+│   ├── page.tsx            # Página principal (SSR)
+│   ├── loading.tsx         # Loading state automático
+│   └── globals.css         # Estilos globales
+├── components/             # Vista (UI Components)
+│   ├── CharacterDashboard/
+│   ├── CharacterDetail/
+│   ├── CharacterCard/
+│   ├── CharacterList/
+│   ├── FavoritesPanel/
+│   ├── SearchBar/
+│   └── ui/                 # Componentes atómicos
+├── viewmodels/             # ViewModel (Custom Hooks)
+│   ├── useCharacters.ts
+│   ├── useFavorites.ts
+│   ├── useDebounce.ts
+│   ├── useMobileNavigation.ts
+│   └── __tests__/
+├── services/               # Lógica de negocio
+│   └── character.service.ts
+├── repositories/           # Acceso a datos (API)
+│   └── character.repository.ts
+├── store/                  # Estado global (Redux)
+│   ├── store.ts
+│   └── favoritesSlice.ts
+└── types/                  # Definiciones TypeScript
+    └── character.types.ts
+```
 
+### Principios aplicados
 
-Solo un archivo
+| Principio | Implementación |
+|-----------|----------------|
+| **SRP** | Cada módulo tiene una única responsabilidad |
+| **OCP** | Hooks extensibles sin modificación |
+| **DIP** | Componentes dependen de abstracciones (hooks) |
+| **Clean Code** | Documentación JSDoc, funciones pequeñas, sin magic numbers |
 
-npx jest src/components/SearchBar/test/SearchBar.test.tsx
+---
 
+## ❤️ Lo que más me gustó del desarrollo
 
-Por nombre de test
+### 1. Arquitectura MVVM con separación clara de capas
 
-npx jest -t "onSearchChange"
+Diseñar la aplicación con capas bien definidas (Repository → Service → ViewModel → Component) fue muy satisfactorio. Esta arquitectura permite:
+- **Testabilidad**: Cada capa se puede probar de forma aislada
+- **Mantenibilidad**: Los cambios están localizados
+- **Escalabilidad**: Fácil agregar nuevas funcionalidades
 
-🧩 Detalles de UX / Comportamientos clave
-Desktop
+### 2. El flujo de navegación mobile
 
-Grilla de cards en 2 columnas con scroll vertical interno.
+Implementar la "ventana" de 2 cards con navegación de 1 en 1, manteniendo sincronizado el detalle con el personaje seleccionado. Es una micro-interacción que mejora significativamente la UX en dispositivos táctiles.
 
-Flechas pegadas a la derecha (posición absoluta) para scroll suave arriba/abajo.
+### 3. Aprovechamiento de Next.js
 
-Nombre de cada card siempre blanco, texto Like siempre blanco; solo el contorno del corazón cambia a rojo al marcar favorito.
+Utilizar características modernas de Next.js como:
+- `next/image` para optimización automática de imágenes
+- `next/dynamic` para code splitting
+- `next/font` para carga optimizada de Roboto Condensed
+- Metadata API para SEO completo (Open Graph, Twitter cards)
 
-Mobile
+### 4. Cobertura de tests comprehensiva
 
-Solo 2 cards visibles; flechas laterales (sobre el detalle) navegan 1 en 1.
+Lograr 66 tests que cubren todas las capas de la arquitectura, incluyendo mocks apropiados para las dependencias externas y tests de integración para los hooks personalizados.
 
-Si el personaje seleccionado no queda visible tras navegar, el detalle se actualiza al primer elemento visible.
+---
 
-Detalle con alto fijo, centrado, sin scroll interno.
+## ⏱️ Si tuviera más tiempo...
 
-Botón FAVS centrado sobre el gradiente verde inferior (posición fixed con cálculo basado en --ground-h).
+### Tests adicionales
+- Tests E2E con Playwright o Cypress para flujos completos
+- Tests de accesibilidad automatizados con axe-core
+- Tests de regresión visual con Chromatic
 
-Fondo mobile distinto: fondo-mobil.jpg.
+### Optimizaciones de rendimiento
+- Virtualización del listado en desktop para grandes conjuntos de datos
+- Implementar infinite scroll en lugar de paginación
+- Service Worker para funcionamiento offline
 
-Altura del gradiente en mobile reducida redefiniendo --ground-h vía media query.
+### Mejoras de UX
+- Animaciones con Framer Motion al cambiar entre personajes
+- Transiciones suaves en el panel de favoritos
+- Skeleton loaders más detallados
 
-🏗️ Decisiones técnicas
+### Funcionalidades adicionales
+- Filtros avanzados (por estado, especie, género)
+- Ordenamiento de resultados
+- Persistencia de favoritos en localStorage
+- Modo oscuro/claro
 
-Next.js (App Router) por DX, SSR SSG y estructura moderna (src/app).
+---
 
-Redux Toolkit para favorites (simple, escalable).
+## 🐞 Pain Points y cómo los solucioné
 
-rickmortyapi para tipado de Character y consumo simple.
+### 1. Imágenes externas con next/image
 
-CSS Modules por aislamiento de estilos sin dependencia de framework CSS.
+**Problema**: Al migrar de `<img>` a `next/image`, las imágenes de `rickandmortyapi.com` no cargaban.
 
-Jest + React Testing Library para testear interacción real (inputs, eventos, accesibilidad básica).
+**Causa**: Next.js requiere configurar explícitamente los dominios externos permitidos por seguridad.
 
-🧪 Ejemplo de test incluido (SearchBar)
+**Solución**: Configurar `remotePatterns` en `next.config.ts`:
+```typescript
+images: {
+  remotePatterns: [
+    {
+      protocol: 'https',
+      hostname: 'rickandmortyapi.com',
+      pathname: '/api/character/avatar/**',
+    },
+  ],
+}
+```
 
-Test de componente controlado que verifica:
+### 2. Navegación mobile con flechas "rebotando"
 
-Render del placeholder,
+**Problema**: Al navegar hacia la izquierda en mobile, a veces no se movía o saltaba de a 2 posiciones.
 
-Valor inicial,
+**Causa**: Un `useEffect` reajustaba el índice de la ventana al personaje seleccionado (que seguía visible), causando un "rebote" del movimiento.
 
-Eventos de escritura (con user-event) reflejados en el valor y en el callback,
+**Solución**: Modificar la lógica para solo reajustar si el personaje seleccionado queda *fuera* de la ventana visible. Además, al navegar, siempre seleccionar el primer elemento visible de la nueva ventana para garantizar un cambio perceptible inmediato.
 
-Presencia del ícono (SVG).
+### 3. Tests fallaban con componentes que usan next/image
 
-Nota interesante: al ser un input controlado, el test usa un wrapper con useState para simular el padre y actualizar el value en cada onSearchChange. Así el mock recibe 'M', 'Mo', … hasta 'Morty'.
+**Problema**: Los tests de `CharacterCard` fallaban al verificar el atributo `src` de la imagen.
 
-❤️ ¿Qué fue lo que más me gustó de este desarrollo?
+**Causa**: `next/image` transforma el `src` automáticamente a una URL optimizada (`/_next/image?url=...`).
 
-El flujo mobile con “ventana” de 2 cards y navegación de 1 en 1, manteniendo sincronizado el detalle. Es una micro-interacción que mejora mucho la UX.
+**Solución**: Modificar la aserción para verificar que el `src` *contiene* la URL original codificada:
+```typescript
+expect(image.getAttribute('src')).toContain(encodeURIComponent(originalUrl));
+```
 
-La coherencia visual lograda con pequeñas decisiones: gradiente inferior, flechas con currentColor, sombras suaves, y el status badge del detalle (cambio de color del dot según status).
+### 4. Conflicto de múltiples elementos button en tests
 
-Resolver posicionamiento sin “hacks”: flechas con position: absolute, separación interna con padding-right en la grilla, pointer-events: none en decorativos para no romper interacción.
+**Problema**: Tests de React Testing Library fallaban con "Found multiple elements with role button".
 
-⏱️ Si tuviera más tiempo…
+**Causa**: El `CharacterCard` tiene un `div` con `role="button"` y un `<button>` interno para el like.
 
-Tests adicionales:
+**Solución**: Usar selectores más específicos con `container.querySelector`:
+```typescript
+const card = container.querySelector('[role="button"][aria-pressed]');
+```
 
-CharacterDashboard (búsqueda con debounce: “spies” en getCharacters, ventana móvil, navegación y selección).
+---
 
-favoritesSlice (reducers puros).
+## 🔧 Tecnologías utilizadas
 
-Accesibilidad con axe (role de botones, labels, foco visible).
+| Tecnología | Uso |
+|------------|-----|
+| **Next.js 16** | Framework React con App Router |
+| **React 19** | UI Components |
+| **TypeScript 5** | Tipado estático |
+| **Redux Toolkit** | Estado global (favoritos) |
+| **CSS Modules** | Estilos aislados |
+| **Jest** | Framework de testing |
+| **React Testing Library** | Tests de componentes |
+| **next/font** | Optimización de fuentes (Roboto Condensed) |
+| **rickmortyapi** | Cliente tipado para la API |
 
-Lighthouse/CLS y optimización de imágenes (next/image en todas las imágenes dinámicas con tamaños responsivos).
+---
 
-Animaciones sutiles (Framer Motion) al cambiar de par en mobile.
+## 📄 Licencia
 
-Virtualización del listado en desktop si escalan los resultados.
-
-🐞 Pain point / Bug y cómo lo solucioné
-
-Flechas de scroll “centradas” dentro de la grilla (desktop)
-
-Síntoma: las flechas aparecían en medio de las cards.
-
-Causa: .scrollArrow tenía margin: 0 auto; y estaba en flujo.
-
-Solución: position: absolute; right: 12px; y espacio en la grilla padding-right: 56px; para que no tapen las cards. z-index para mantenerlas por encima.
-
-Mobile: flecha izquierda parecía no funcionar
-
-Síntoma: al ir a la izquierda, a veces no se movía; luego saltaba de a 2.
-
-Causa: un useEffect “reajustaba” el índice de la ventana al personaje seleccionado (que seguía visible), “rebotando” el movimiento.
-
-Solución: solo reajustar si el seleccionado queda fuera de la ventana. Además, al navegar siempre seleccionar el primer elemento visible de la nueva ventana para garantizar cambio perceptible inmediato.
-
-Tests de SearchBar fallaban con 'Morty'
-
-Síntoma: el último valor recibido por el mock era 'y'.
-
-Causa: el componente es controlado, pero el test no actualizaba el value.
-
-Solución: envolver en un Controlled wrapper con useState que propague el onSearchChange y actualice el estado.
-
-🔧 Troubleshooting
-
-“No tests found”
-Asegúrate de tener en jest.config.js:
-
-roots: ['<rootDir>/src'],
-testMatch: [
-  '<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}',
-  '<rootDir>/src/**/*.(spec|test).{js,jsx,ts,tsx}',
-],
-
-
-y ejecuta npx jest --listTests para ver qué detecta.
-
-ESLint: no-require-imports en jest.config.js
-Añade al inicio:
-
-/* eslint-disable @typescript-eslint/no-require-imports */
-/* eslint-disable @typescript-eslint/no-var-requires */
-
-
-Tipos Jest no reconocidos (describe/test no existen)
-Instala @types/jest y añade en el test:
-
-/// <reference types="jest" />
+Este proyecto fue desarrollado como prueba técnica.
